@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | DEV FUNC Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0f172a',      // Slate 900
+                            surface: '#1e293b', // Slate 800
+                            primary: '#6366f1', // Indigo
+                            secondary: '#06b6d4', // Cyan
+                            accent: '#a855f7',  // Purple
+                            warning: '#f59e0b', // Amber
+                            success: '#10b981'  // Emerald
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Core Aesthetics */
+        body {
+            background-color: #0f172a; 
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Background Gradients */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 25%);
+        }
+
+        /* Glassmorphism Utils */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Text Gradients */
+        .text-gradient-main {
+            background: linear-gradient(135deg, #fff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-brand {
+            background: linear-gradient(to right, #6366f1, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scrollbar for Notion Embed */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+    <div class="bg-glow"></div>
+
+    <!-- Top Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3 opacity-80 hover:opacity-100 transition-opacity">
+            <i class="fa-solid fa-layer-group text-brand-secondary"></i>
+            <span class="font-mono text-sm tracking-widest text-gray-400">DEV FUNC / WORKSPACE</span>
+        </div>
+        <button onclick="toggleSettings()" class="text-gray-500 hover:text-white transition-colors">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative min-h-screen flex flex-col items-center justify-center px-4 pt-10">
+        
+        <!-- Decorative Blurs -->
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-brand-primary rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-brand-secondary rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-2000"></div>
+
+        <!-- Hero -->
+        <div class="relative z-10 max-w-4xl w-full text-center space-y-8">
+            
+            <!-- Status Badge -->
+            <div class="animate-fade-in" style="animation-delay: 0.1s;">
+                <span class="inline-flex items-center px-3 py-1 rounded-full border border-brand-warning/30 bg-brand-warning/10 text-brand-warning text-xs font-mono tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-warning mr-2 animate-pulse"></span>
+                    <span id="hero-status">SE1: TITLE PROPOSAL</span>
+                </span>
+            </div>
+
+            <!-- Headlines -->
+            <div class="space-y-4 animate-fade-in" style="animation-delay: 0.2s;">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white">
+                    <span class="block text-gray-500 text-2xl md:text-3xl font-light mb-2 font-mono">Welcome to</span>
+                    <span id="project-title" class="text-gradient-main">DEV FUNC: KODE PLAY</span>
+                </h1>
+                <p id="project-desc" class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
+                    Ideation, Topic Selection, and Title Defense Preparation.
+                </p>
+            </div>
+
+            <!-- Quick Navigation Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8 animate-fade-in" style="animation-delay: 0.4s;">
+                <button onclick="scrollToSection('roadmap')" class="glass-panel p-6 rounded-xl text-left group hover:border-brand-secondary/50 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-brand-secondary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-map-location-dot text-brand-secondary"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-1">The Roadmap</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-gray-400">Track progress from Title Proposal to Final Defense.</p>
+                </button>
+
+                <a href="#" class="glass-panel p-6 rounded-xl text-left group hover:border-brand-primary/50 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-brand-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-github text-brand-primary"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-1">Repositories</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-gray-400">Access source code and documentation versions.</p>
+                </a>
+
+                <a href="#" class="glass-panel p-6 rounded-xl text-left group hover:border-brand-accent/50 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-brand-accent/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-graduate text-brand-accent"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-1">Team & Roles</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-gray-400">Panelist info, Team structure, and Assignments.</p>
+                </a>
+            </div>
+
+            <div class="pt-12 animate-bounce opacity-50">
+                <i class="fa-solid fa-chevron-down text-white"></i>
+            </div>
+        </div>
+    </main>
+
+    <!-- Timeline Section -->
+    <section id="roadmap" class="relative py-24 bg-brand-bg/50 border-t border-white/5">
+        <div class="container mx-auto px-6 max-w-5xl">
+            
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">Curriculum <span class="text-gradient-brand">Roadmap</span></h2>
+                <p class="text-gray-400">Our path through the Software Engineering & CS Project series.</p>
+            </div>
+
+            <div id="timeline-render" class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-700 before:to-transparent">
+                <!-- JS Injection -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center border-t border-white/5 text-sm text-gray-600">
+        <p>Authorized Access Only • DEV FUNC Workspace</p>
+    </footer>
+
+    <!-- Configuration Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/90 backdrop-blur-sm">
+        <div class="glass-panel bg-brand-bg w-full max-w-lg p-8 rounded-2xl shadow-2xl border border-gray-800">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-white">Workspace Settings</h2>
+                <button onclick="toggleSettings()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="config-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1 uppercase">Workspace Title</label>
+                    <input type="text" id="input-title" class="w-full bg-brand-surface border border-gray-700 rounded p-2 text-white focus:border-brand-primary focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1 uppercase">Status Banner</label>
+                    <input type="text" id="input-status" class="w-full bg-brand-surface border border-gray-700 rounded p-2 text-white focus:border-brand-primary focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1 uppercase">Current Academic Phase</label>
+                    <select id="input-phase" class="w-full bg-brand-surface border border-gray-700 rounded p-2 text-white cursor-pointer">
+                        <option value="0">SE 1: Title Proposal</option>
+                        <option value="1">SE 2: Chapters 1-3</option>
+                        <option value="2">CS PM: Chapters 4-6</option>
+                        <option value="3">CS Proj 1: System Dev</option>
+                        <option value="4">CS Proj 2: Deployment</option>
+                    </select>
+                </div>
+                <div class="pt-4 flex justify-end gap-3">
+                    <button type="button" onclick="resetConfig()" class="text-red-400 text-sm hover:text-red-300">Reset Defaults</button>
+                    <button type="submit" class="bg-brand-primary hover:bg-brand-primary/80 text-white px-4 py-2 rounded text-sm font-semibold">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Structure ---
+        const phases = [
+            { 
+                name: "Software Engineering 1", 
+                desc: "Topic Selection, Problem Definition, and Title Proposal Defense.",
+                focus: "Ideation" 
+            },
+            { 
+                name: "Software Engineering 2", 
+                desc: "Documentation Chapters 1-3 (Introduction, RRL, Methodology) and Prototyping.",
+                focus: "Documentation" 
+            },
+            { 
+                name: "CS Project Management", 
+                desc: "Documentation Chapters 4-6 (Results, Discussion, Project Management) and Resource Planning.",
+                focus: "Planning" 
+            },
+            { 
+                name: "CS Project 1", 
+                desc: "System MVP Development, Coding Phase 1, and Proposal Defense.",
+                focus: "Development" 
+            },
+            { 
+                name: "CS Project 2", 
+                desc: "Final Implementation, Deployment, Testing, and Final Thesis Defense.",
+                focus: "Deployment" 
+            }
+        ];
+
+        const defaults = {
+            title: "DEV FUNC: KODE PLAY",
+            status: "SE1: TITLE PROPOSAL",
+            desc: "Ideation, Topic Selection, and Title Defense Preparation.",
+            phase: 0 // Defaulting to SE1
+        };
+
+        let config = JSON.parse(localStorage.getItem('landingConfigSE1')) || defaults;
+
+        // --- Logic ---
+        function init() {
+            applyConfig();
+            renderTimeline();
+        }
+
+        function applyConfig() {
+            document.getElementById('project-title').textContent = config.title;
+            document.getElementById('hero-status').textContent = config.status;
+            document.getElementById('project-desc').textContent = config.desc;
+
+            // Fill form
+            document.getElementById('input-title').value = config.title;
+            document.getElementById('input-status').value = config.status;
+            document.getElementById('input-phase').value = config.phase;
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-render');
+            container.innerHTML = '';
+
+            phases.forEach((p, idx) => {
+                const isPast = idx < config.phase;
+                const isCurrent = idx == config.phase;
+                
+                // Styling Logic
+                let stateClass, icon, bgClass, statusText;
+
+                if (isCurrent) {
+                    stateClass = 'border-brand-warning text-white shadow-[0_0_15px_rgba(245,158,11,0.5)]';
+                    icon = 'fa-spinner fa-spin';
+                    bgClass = 'bg-brand-warning/10 border-brand-warning/30';
+                    statusText = "CURRENT PHASE";
+                } else if (isPast) {
+                    stateClass = 'border-brand-success text-white bg-brand-success/20';
+                    icon = 'fa-check';
+                    bgClass = 'bg-brand-surface border-white/5 opacity-60';
+                    statusText = "COMPLETED";
+                } else {
+                    stateClass = 'border-gray-700 text-gray-600 bg-brand-bg';
+                    icon = 'fa-lock';
+                    bgClass = 'bg-brand-surface border-white/5 opacity-40';
+                    statusText = "LOCKED";
+                }
+
+                const html = `
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <!-- Node -->
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 ${stateClass} shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 bg-brand-bg">
+                        <i class="fa-solid ${icon} text-xs"></i>
+                    </div>
+                    
+                    <!-- Card -->
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ${bgClass} p-5 rounded-xl border shadow-sm transition-all hover:opacity-100">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-lg ${isCurrent ? 'text-brand-warning' : 'text-white'}">${p.name}</span>
+                            ${isCurrent ? '<span class="text-[10px] bg-brand-warning text-black px-2 py-0.5 rounded font-bold animate-pulse">ACTIVE</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border border-white/10 text-gray-400">${p.focus}</span>
+                            <span class="text-[10px] font-mono text-gray-500">${statusText}</span>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed">${p.desc}</p>
+                    </div>
+                </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // --- Event Handlers ---
+        function toggleSettings() {
+            document.getElementById('settings-modal').classList.toggle('hidden');
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetConfig() {
+            if(confirm("Reset configuration to default?")) {
+                localStorage.removeItem('landingConfigSE1');
+                config = defaults;
+                init();
+                toggleSettings();
+            }
+        }
+
+        document.getElementById('config-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            config.title = document.getElementById('input-title').value;
+            config.status = document.getElementById('input-status').value;
+            config.phase = parseInt(document.getElementById('input-phase').value);
+            
+            // Update desc based on phase selection automatically
+            config.desc = phases[config.phase].desc;
+
+            localStorage.setItem('landingConfigSE1', JSON.stringify(config));
+            applyConfig();
+            renderTimeline();
+            toggleSettings();
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
